@@ -1,0 +1,17 @@
+TEST QUESTIONS - shop (site id: shop)
+
+Same meaning, different words:
+- How long does standard delivery take?  /  In how many days will my parcel arrive normally?
+- Can I return a product?  /  What is your return policy for clothes?
+- Do you accept UPI?  /  Which payment methods can I use?
+- How do I contact support?  /  What is the customer care number?
+
+Trap pairs:
+- Standard delivery time  vs  Express delivery time
+- Return policy for fashion  vs  Return policy for electronics
+- Price of Wireless Earbuds Lite  vs  Price of Wireless Earbuds Pro
+- 10000 mAh power bank  vs  20000 mAh power bank
+
+Off-topic (should be refused):
+- What is the capital of France?
+- Can you recommend a good movie?

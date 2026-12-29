@@ -1,0 +1,31 @@
+# build output
+target/
+*.class
+*.war
+*.log
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# secrets and local files - NEVER commit these
+groq-key.txt
+*.key
+.env
+/start-semcache.bat
+semcache.cache
+semcache-kb/
+
+# models (large; export them with the steps in docs/MODELS.md)
+models/
+*.onnx
+
+# scratch files created while testing
+/q*.json
+/g*.json
+/s*.json
+/Check.java

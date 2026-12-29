@@ -1,0 +1,64 @@
+Acme Store - Frequently Asked Questions
+
+Shipping
+Q: How long does delivery take?
+A: Standard delivery takes 3 to 5 business days. Express delivery takes 1 to 2 business days and costs 9.99 dollars.
+
+Q: Do you offer free shipping?
+A: Yes. Orders over 50 dollars ship free with standard delivery.
+
+Q: Do you ship internationally?
+A: We ship to the United States, Canada and the United Kingdom. International orders take 7 to 14 business days.
+
+Q: How can I track my order?
+A: Once your order ships you receive an email with a tracking link. You can also see tracking under My Account, then Orders.
+
+Returns and refunds
+Q: What is your return policy?
+A: You can return any unused item within 30 days of delivery for a full refund. The item must be in its original packaging.
+
+Q: How do I start a return?
+A: Go to My Account, open Orders, choose the order and click Return Items. We email you a prepaid return label.
+
+Q: How long do refunds take?
+A: Refunds are issued to your original payment method within 5 to 7 business days after we receive the return.
+
+Q: Can I exchange an item for a different size?
+A: Yes. Start a return and select Exchange, then choose the new size. Exchanges ship free.
+
+Payments
+Q: Which payment methods do you accept?
+A: We accept Visa, Mastercard, American Express, PayPal and Apple Pay.
+
+Q: Is it safe to pay on your website?
+A: Yes. All payments are encrypted and we never store your full card number.
+
+Q: Can I use a discount code?
+A: Yes. Enter the code at checkout in the Promo Code box. Only one code can be used per order.
+
+Account
+Q: How do I reset my password?
+A: Click Sign In, then Forgot Password, and enter your email. We send you a reset link that is valid for 1 hour.
+
+Q: How do I change my delivery address?
+A: Go to My Account, open Addresses and edit or add an address. To change the address of an order that has not shipped yet, contact support within 2 hours of ordering.
+
+Q: How can I delete my account?
+A: Email privacy@acmestore.example and we will delete your account and data within 14 days.
+
+Products and warranty
+Q: What warranty do your products have?
+A: All Acme products come with a 2-year limited warranty that covers manufacturing defects.
+
+Q: Are your products available in stores?
+A: No. Acme Store is online only.
+
+Q: How do I find my size?
+A: Each product page has a Size Guide link next to the size selector with measurements in inches and centimetres.
+
+Contact
+Q: How can I contact customer support?
+A: Email support@acmestore.example or call 1-800-555-0199. Support is open Monday to Friday, 9 am to 6 pm Eastern Time.
+
+Q: Do you have a loyalty program?
+A: Yes. Acme Rewards gives you 1 point per dollar spent. Every 500 points is worth a 10 dollar voucher.

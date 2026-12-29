@@ -1,0 +1,11 @@
+Doctor,Department,Days,Timings,Consultation fee
+Dr. Anita Rao,General Medicine,Monday to Saturday,9:00 to 13:00,Rs. 600
+Dr. Vikram Shetty,Cardiology,"Monday, Wednesday, Friday",10:00 to 16:00,"Rs. 1,000"
+Dr. Meera Nair,Paediatrics,Monday to Saturday,9:00 to 15:00,Rs. 700
+Dr. Suresh Kulkarni,Orthopaedics,"Tuesday, Thursday, Saturday",10:00 to 16:00,Rs. 900
+Dr. Farah Khan,Gynaecology and Obstetrics,Monday to Friday,9:00 to 14:00,Rs. 900
+Dr. Rahul Menon,Dermatology,"Tuesday, Thursday",11:00 to 17:00,Rs. 800
+Dr. Lakshmi Iyer,ENT,"Monday, Wednesday, Saturday",9:00 to 13:00,Rs. 700
+Dr. Arjun Pillai,Neurology,"Tuesday, Friday",10:00 to 15:00,"Rs. 1,200"
+Dr. Sanjay Gupta,Pulmonology,"Monday, Thursday",10:00 to 15:00,Rs. 900
+Dr. Nisha Verma,Ophthalmology,"Wednesday, Friday, Saturday",9:00 to 13:00,Rs. 700

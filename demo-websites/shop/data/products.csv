@@ -1,0 +1,16 @@
+ID,Product,Category,Price,Warranty,Details
+TN-101,Wireless Earbuds Lite,Audio,"Rs. 1,799",1 year,20 hours battery with the case
+TN-102,Wireless Earbuds Pro,Audio,"Rs. 3,499",1 year,"Active noise cancellation, 30 hours battery with the case"
+TN-103,Bluetooth Speaker Mini,Audio,"Rs. 1,299",1 year,"8 hours playtime, splash resistant"
+TN-104,Smart Watch Active,Wearables,"Rs. 4,999",1 year,"7-day battery, heart-rate and sleep tracking"
+TN-105,Fitness Band Basic,Wearables,"Rs. 1,999",1 year,"14-day battery, step and sleep tracking"
+TN-106,Power Bank 10000 mAh,Accessories,Rs. 999,6 months,"Fast charging, 2 USB ports"
+TN-107,Power Bank 20000 mAh,Accessories,"Rs. 1,699",6 months,"Fast charging, 3 ports, charges a phone about 4 times"
+TN-108,Laptop Backpack 25L,Bags,"Rs. 1,499",6 months,"Fits laptops up to 15.6 inches, water resistant"
+TN-109,Cotton T-Shirt (Pack of 2),Fashion,Rs. 799,No warranty,"Sizes S to XXL, returnable within 30 days"
+TN-110,Running Shoes Air,Fashion,"Rs. 2,999",3 months against manufacturing defects,"UK sizes 6 to 11, one free size exchange"
+TN-111,LED Desk Lamp,Home,"Rs. 1,199",1 year,"3 brightness levels, USB powered"
+TN-112,Coffee Mug Set (4 mugs),Home,Rs. 649,No warranty,"Ceramic, microwave safe"
+TN-113,Mechanical Keyboard,Computer,"Rs. 3,299",1 year,"Blue switches, backlit, wired"
+TN-114,Wireless Mouse,Computer,Rs. 699,1 year,"2.4 GHz receiver, 12 months battery life"
+TN-115,27-inch Monitor,Computer,"Rs. 12,999",2 years,"Full HD, 75 Hz, HDMI and VGA"

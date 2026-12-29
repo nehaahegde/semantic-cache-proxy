@@ -1,0 +1,16 @@
+TEST QUESTIONS - college (site id: college)
+
+Same meaning, different words (should be answered from the cache the second time):
+- What is the fee for B.E. Computer Science?  /  How much do I pay per year for CSE?
+- When is the last date to apply?  /  By which date must applications be submitted?
+- What time does the library close?  /  Until what time is the library open on weekdays?
+- How do I pay my fees?  /  In how many instalments is the fee paid?
+
+Trap pairs (the second must NOT get the first one's answer):
+- What is the fee for Computer Science?  vs  What is the fee for Mechanical Engineering?
+- What are the library timings on Saturday?  vs  What are the library timings on weekdays?
+- Refund before classes begin  vs  Refund after classes begin
+
+Off-topic (should be refused without an AI call):
+- What is the capital of France?
+- Who won the cricket world cup?

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo website with SemCache chatbot</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;color:#111827}header{background:#111827;color:#fff;padding:18px 28px;font-size:20px;font-weight:700}
+main{max-width:760px;margin:30px auto;padding:0 20px;line-height:1.6}.card{background:#f3f4f6;border-radius:10px;padding:16px;margin:16px 0}</style></head>
+<body>
+<header id="brand">Demo Store</header>
+<main>
+  <h1>Welcome to our demo website</h1>
+  <p>This page stands in for any customer website. The chat bubble in the bottom-right corner answers only from the data uploaded for the site, and the green button in the bottom-left shows the money and calls saved by SemCache.</p>
+  <div class="card"><b>Try:</b> ask a question, then ask it again in different words. The second answer is instant.</div>
+  <p>Site id in use: <code id="sid"></code>. Change it with <code>?site=your-id</code> in the address bar.</p>
+</main>
+<script>
+  var site = new URLSearchParams(location.search).get('site') || 'acme';
+  document.getElementById('sid').textContent = site;
+  function load(src, attrs) {
+    var s = document.createElement('script'); s.src = src;
+    for (var k in attrs) s.setAttribute(k, attrs[k]);
+    document.body.appendChild(s);
+  }
+  load('semcache-chatbot.js', { 'data-site': site, 'data-title': 'Ask ' + site, 'data-debug': 'true' });
+  load('semcache-widget.js', { 'data-position': 'left' });
+</script>
+</body></html>

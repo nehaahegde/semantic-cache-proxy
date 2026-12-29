@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SemCache - website data</title>
+<style>
+ body{font-family:system-ui,sans-serif;background:#f3f4f6;margin:0;color:#111827}
+ header{background:#0f766e;color:#fff;padding:14px 22px;font-size:18px;font-weight:700}
+ main{max-width:760px;margin:20px auto;padding:0 16px}
+ .card{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+ label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+ input[type=text],input[type=password],select,textarea{width:100%;padding:8px;border:1px solid #d1d5db;border-radius:6px;font:inherit}
+ textarea{height:140px}
+ button{background:#0f766e;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;margin-top:12px}
+ button.sec{background:#e5e7eb;color:#111827;margin:0 0 0 6px;padding:5px 10px;font-size:12px}
+ #msg{margin-top:10px;font-size:14px;white-space:pre-wrap}.ok{color:#047857}.bad{color:#b91c1c}
+ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px;border-bottom:1px solid #e5e7eb}
+ small{color:#6b7280}
+</style></head>
+<body>
+<header>&#9889; SemCache - website data</header>
+<main>
+ <div class="card">
+  <b>1. Add data to a website's chatbot</b>
+  <label>Site id (letters, numbers, - or _)</label><input type="text" id="site" value="acme">
+  <label>Website name shown to the AI (optional)</label><input type="text" id="title" value="Acme Store">
+  <label>What are you adding?</label>
+  <select id="format">
+   <option value="auto">Files - detect type from the file name</option>
+   <option value="text">Plain text file (.txt)</option>
+   <option value="markdown">Markdown file (.md)</option>
+   <option value="csv">Spreadsheet / CSV file (.csv)</option>
+   <option value="json">JSON file (.json)</option>
+   <option value="pdf">PDF file (.pdf) - needs the optional PDF add-on</option>
+   <option value="url">Web page link (URL)</option>
+   <option value="paste">Pasted text</option>
+  </select>
+  <div id="fileRow"><label>Choose file(s)</label><input type="file" id="file" multiple></div>
+  <div id="urlRow" style="display:none"><label>Web page address</label><input type="text" id="url" placeholder="https://example.com/faq"></div>
+  <div id="pasteRow" style="display:none"><label>Paste your text</label><textarea id="paste"></textarea></div>
+  <label>Admin token <small>(only if the server has ADMIN_TOKEN set)</small></label><input type="password" id="token">
+  <label><input type="checkbox" id="gen" checked> Generate example questions (recommended: uses some AI calls once, so the cache recognises more wordings)</label>
+  <button id="go">Upload</button>
+  <div id="msg"></div>
+ </div>
+ <div class="card">
+  <b>2. Websites</b> <button class="sec" id="refresh">Refresh</button>
+  <table><thead><tr><th>Site id</th><th>Name</th><th>Data pieces</th><th>Example questions</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <small>"Test chat" opens a demo page with the chatbot. To put the chatbot on a real site, add one line:<br>
+  <code>&lt;script src="http://YOUR-SERVER/semcache-chatbot.js" data-site="SITE-ID"&gt;&lt;/script&gt;</code></small>
+ </div>
+</main>
+<script>
+ var $ = function (id) { return document.getElementById(id); };
+ function hdr() { var t = $('token').value.trim(); return t ? { 'X-Admin-Token': t } : {}; }
+ function show(text, ok) { $('msg').textContent = text; $('msg').className = ok ? 'ok' : 'bad'; }
+ $('format').onchange = function () {
+   var f = $('format').value;
+   $('fileRow').style.display = (f === 'url' || f === 'paste') ? 'none' : '';
+   $('urlRow').style.display = f === 'url' ? '' : 'none';
+   $('pasteRow').style.display = f === 'paste' ? '' : 'none';
+ };
+ async function post(url, body) {
+   var r = await fetch(url, { method: 'POST', headers: hdr(), body: body });
+   var j = {}; try { j = await r.json(); } catch (e) {}
+   return { ok: r.ok, j: j };
+ }
+ $('go').onclick = async function () {
+   var site = $('site').value.trim(), f = $('format').value;
+   if (!site) { show('Enter a site id first', false); return; }
+   var base = '/kb/upload?site=' + encodeURIComponent(site) + '&title=' + encodeURIComponent($('title').value.trim()) + '&prewarm=' + ($('gen').checked ? '1' : '0');
+   var jobs = [];
+   if (f === 'url') { var u = $('url').value.trim(); if (!u) { show('Enter a web address', false); return; } jobs.push(['url', u, u]); }
+   else if (f === 'paste') { var t = $('paste').value; if (!t.trim()) { show('Paste some text first', false); return; } jobs.push(['paste', 'pasted-text', t]); }
+   else { var fs = $('file').files; if (!fs.length) { show('Choose a file first', false); return; } for (var i = 0; i < fs.length; i++) jobs.push([f, fs[i].name, fs[i]]); }
+   $('go').disabled = true; var lines = [], allOk = true;
+   for (var k = 0; k < jobs.length; k++) {
+     var j = jobs[k], res = await post(base + '&format=' + j[0] + '&name=' + encodeURIComponent(j[1]), j[2]);
+     if (res.ok) lines.push('OK  ' + j[1] + ': added ' + res.j.addedChunks + ' pieces (total ' + res.j.totalChunks + ')');
+     else { allOk = false; lines.push('FAILED  ' + j[1] + ': ' + (res.j.error || 'error')); }
+   }
+   show(lines.join('\n'), allOk); $('go').disabled = false; load();
+ };
+ async function load() {
+   var r = await fetch('/kb/sites', { headers: hdr() });
+   var body = $('rows'); body.innerHTML = '';
+   if (!r.ok) { show('Could not list sites (' + r.status + '). Check the admin token.', false); return; }
+   var j = await r.json(); var busy = false;
+   j.sites.forEach(function (s) {
+     if (s.preparing) busy = true;
+     var tr = document.createElement('tr');
+     [s.site, s.title, String(s.chunks), s.preparing ? ('preparing ' + s.qaDone + '/' + s.qaTotal) : String(s.questions)].forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+     var td = document.createElement('td');
+     var t = document.createElement('a'); t.href = '/kb-demo.html?site=' + encodeURIComponent(s.site); t.target = '_blank'; t.textContent = 'Test chat'; td.appendChild(t);
+     var d = document.createElement('button'); d.className = 'sec'; d.textContent = 'Delete';
+     d.onclick = async function () { if (confirm('Delete all data for ' + s.site + '?')) { await post('/kb/delete?site=' + encodeURIComponent(s.site), ''); load(); } };
+     td.appendChild(d); tr.appendChild(td); body.appendChild(tr);
+   });
+   if (busy) setTimeout(load, 3000);
+ }
+ $('refresh').onclick = load; load();
+</script>
+</body></html>
