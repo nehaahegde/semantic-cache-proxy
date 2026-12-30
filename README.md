@@ -1,6 +1,6 @@
 # SemCache: a semantic caching proxy for AI chatbots
 
-![Build](https://github.com/YOUR-USERNAME/semantic-cache-proxy/actions/workflows/build.yml/badge.svg)
+![Build](https://github.com/nehaahegde/semantic-cache-proxy/actions/workflows/build.yml/badge.svg)
 ![Java](https://img.shields.io/badge/Java-17%2B-orange)
 ![Jakarta EE](https://img.shields.io/badge/Jakarta%20EE-10-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
